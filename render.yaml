@@ -1,0 +1,20 @@
+# Render blueprint: the Express + Prisma backend.
+# Render dashboard -> New -> Blueprint -> pick this repo. Secrets marked sync:false are asked for once.
+services:
+  - type: web
+    name: recipe-planner-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install --include=dev && npm run build && npx prisma db push --skip-generate
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: DATABASE_URL        # Aiven MySQL URI, ending in ?sslaccept=accept_invalid_certs
+        sync: false
+      - key: GEMINI_API_KEY      # from aistudio.google.com/apikey
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-flash-latest

@@ -662,3 +662,15 @@ The architecture decisions, algorithm design, schema planning, and feature prior
 ---
 
 Built by Kotte Srisha, June 2026.
+
+---
+
+## Deploy (free tier)
+
+| Part | Host | Config |
+|---|---|---|
+| MySQL | [Aiven](https://aiven.io) free MySQL | copy the Service URI, change `?ssl-mode=REQUIRED` to `?sslaccept=accept_invalid_certs` |
+| Backend | [Render](https://render.com) (free, sleeps when idle) | `render.yaml` blueprint: set `DATABASE_URL` and `GEMINI_API_KEY` |
+| Frontend | [Vercel](https://vercel.com) | root directory `frontend`, env `VITE_API_URL=https://<your-render-app>.onrender.com` |
+
+After the first deploy, open the site → **Discover** → **Load recipes** (one-time library import), or Today → **Sample data**.

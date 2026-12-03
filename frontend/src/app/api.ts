@@ -196,7 +196,8 @@ const KITCHEN_INPUTS = ['GroceryList', 'Kitchen'] as const;
 
 export const api = createApi({
   reducerPath: 'api',
-  baseQuery: fetchBaseQuery({ baseUrl: '/api' }),
+  // '/api' locally (Vite proxy); in production VITE_API_URL points at the deployed backend
+  baseQuery: fetchBaseQuery({ baseUrl: import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL.replace(/\/$/, '')}/api` : '/api' }),
   tagTypes: ['Recipes', 'MealPlan', 'Pantry', 'GroceryList', 'Substitutions', 'Constraints', 'Kitchen', 'Analytics'],
   endpoints: (builder) => ({
     // Recipes
