@@ -5,6 +5,7 @@ services:
     name: recipe-planner-api
     runtime: node
     plan: free
+    region: singapore   # same region as the TiDB database
     rootDir: backend
     buildCommand: npm install --include=dev && npm run build && npx prisma db push --skip-generate
     startCommand: npm start
@@ -12,7 +13,7 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "20"
-      - key: DATABASE_URL        # Aiven MySQL URI, ending in ?sslaccept=accept_invalid_certs
+      - key: DATABASE_URL        # TiDB Cloud Starter Prisma URI (…:4000/test?sslaccept=strict)
         sync: false
       - key: GEMINI_API_KEY      # from aistudio.google.com/apikey
         sync: false

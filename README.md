@@ -669,7 +669,7 @@ Built by Kotte Srisha, June 2026.
 
 | Part | Host | Config |
 |---|---|---|
-| MySQL | [Aiven](https://aiven.io) free MySQL | copy the Service URI, change `?ssl-mode=REQUIRED` to `?sslaccept=accept_invalid_certs` |
+| MySQL | [TiDB Cloud](https://tidbcloud.com) Starter (MySQL-compatible, free forever, $0 spending limit) | Connect → Connect With: Prisma → Generate Password → copy the URL |
 | Backend | [Render](https://render.com) (free, sleeps when idle) | `render.yaml` blueprint: set `DATABASE_URL` and `GEMINI_API_KEY` |
 | Frontend | [Vercel](https://vercel.com) | root directory `frontend`, env `VITE_API_URL=https://<your-render-app>.onrender.com` |
 
