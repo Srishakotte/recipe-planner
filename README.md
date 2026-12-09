@@ -671,6 +671,6 @@ Built by Kotte Srisha, June 2026.
 |---|---|---|
 | MySQL | [TiDB Cloud](https://tidbcloud.com) Starter (MySQL-compatible, free forever, $0 spending limit) | Connect → Connect With: Prisma → Generate Password → copy the URL |
 | Backend | [Render](https://render.com) (free, sleeps when idle) | `render.yaml` blueprint: set `DATABASE_URL` and `GEMINI_API_KEY` |
-| Frontend | [Vercel](https://vercel.com) | root directory `frontend`, env `VITE_API_URL=https://<your-render-app>.onrender.com` |
+| Frontend | [Vercel](https://vercel.com) | import the repo as-is (root `vercel.json` builds `frontend/`), env `VITE_API_URL=https://<your-render-app>.onrender.com` |
 
 After the first deploy, open the site → **Discover** → **Load recipes** (one-time library import), or Today → **Sample data**.
