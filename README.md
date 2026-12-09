@@ -1,5 +1,8 @@
 # Recipe Planner + Grocery List
 
+**Live demo:** https://recipe-planner-swart.vercel.app · **API:** https://recipe-planner-api-bqn9.onrender.com/api/health  
+_Free tier: the first request after ~15 min idle takes ~30-50 s while the backend wakes up._
+
 
 A meal planning app that lets you plan weekly meals, auto-generates a smart grocery list, handles unit conversions, pantry subtraction, substitutions and keeps everything in sync when plans change.
 
@@ -24,7 +27,7 @@ https://www.youtube.com/watch?v=DkaJRh1jgL8
 
 ## Before You Start
 
-**The application will be slow.** Every request (loading pages, adding recipes, saving meal plans, generating grocery lists) takes 2-4 seconds. This is because the database is hosted on Railway free tier MySQL which has connection latency on every single query. This is NOT a performance bug or code issue - it is the free hosting tier reconnecting on each request. For instant responses, run locally with Docker (steps below).
+**Hosting:** frontend on Vercel, backend on Render (free, sleeps when idle), database on TiDB Cloud Starter (MySQL-compatible, free). For instant responses, run locally (steps below).
 
 The app comes pre-seeded with 6 recipes, 10 pantry items, and a sample meal plan for the current week. The sample data includes a **leftover example** - Tuesday's Pancakes are marked as leftover (yellow card with recycle icon), and Thursday reuses 2 servings from that leftover (grey card). This shows the full leftover flow working out of the box.
 
